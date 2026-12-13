@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: home-proxy-relay
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: VLESS_UUID
+        sync: false
+      - key: PYTHONUNBUFFERED
+        value: "1"
